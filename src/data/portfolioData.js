@@ -71,9 +71,107 @@ export const RESUME_DATA = {
   internship: "Google AI-ML Virtual Internship (Remote • Aug 2026 – Oct 2026)",
 };
 
-export const PUBLIC_EVENT_PHOTOS = [];
+export const PUBLIC_EVENT_PHOTOS = [
+  {
+    id: "claude-1",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Meetup",
+    src: "/events/claude-delhi/IMG-20260906-WA0008-01.jpeg",
+  },
+  {
+    id: "claude-2",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Session",
+    src: "/events/claude-delhi/IMG_20260905_140000.jpg",
+  },
+  {
+    id: "claude-3",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Community",
+    src: "/events/claude-delhi/IMG_20260905_140334.jpg",
+  },
+  {
+    id: "claude-4",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Event",
+    src: "/events/claude-delhi/IMG_20260905_142415.jpg",
+  },
+  {
+    id: "claude-5",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Showcase",
+    src: "/events/claude-delhi/IMG_20260905_142448.jpg",
+  },
+  {
+    id: "claude-6",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Highlights",
+    src: "/events/claude-delhi/IMG_20260905_155022-01.jpeg",
+  },
+  {
+    id: "claude-7",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Moment 1",
+    src: "/events/claude-delhi/IMG_9654.JPG",
+  },
+  {
+    id: "claude-8",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Moment 2",
+    src: "/events/claude-delhi/IMG_9655.JPG",
+  },
+  {
+    id: "claude-9",
+    folder: "Claude Delhi",
+    title: "Claude Delhi Moment 3",
+    src: "/events/claude-delhi/IMG_9656.JPG",
+  },
+  {
+    id: "cu-1",
+    folder: "CU Hackathon",
+    title: "CU Hackathon",
+    src: "/events/cu-hackathon/IMG-20261008-WA0002.jpg",
+  },
+];
 
-export const PUBLIC_CERTIFICATES = [];
+export const PUBLIC_CERTIFICATES = [
+  {
+    id: "cert-1",
+    title: "AI-ML Virtual Internship",
+    issuer: "Virtual Internship",
+    src: "/certificates/AI-ML%20Virtual%20Internship.pdf",
+  },
+  {
+    id: "cert-2",
+    title: "AI & Innovation: MongoDB Resilient AI Strategy",
+    issuer: "MongoDB",
+    src: "/certificates/AIandInnovationHowMongoDBEnablesaResilientAIStrategy_Badge20260819-20-qz0bp2.pdf",
+  },
+  {
+    id: "cert-3",
+    title: "MongoDB Skills Certificate",
+    issuer: "MongoDB",
+    src: "/certificates/SkillsCert20260819-20-fbh3ko.pdf",
+  },
+  {
+    id: "cert-4",
+    title: "Participation & Achievement Certificate I",
+    issuer: "Jatin Kumar",
+    src: "/certificates/JATIN%20KUMAR%20(1)-1.pdf",
+  },
+  {
+    id: "cert-5",
+    title: "Participation & Achievement Certificate II",
+    issuer: "Jatin Kumar",
+    src: "/certificates/Jatin%20Kumar%20(3).pdf",
+  },
+  {
+    id: "cert-6",
+    title: "Technical Credential",
+    issuer: "Jatin Kumar",
+    src: "/certificates/jatin.pdf",
+  },
+];
 
 export const PERSONAL_INFO = {
   name: "JATIN KUMAR",
