@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { GraduationCap, Compass, Cpu } from "lucide-react";
 import { PERSONAL_INFO, EDUCATION } from "../data/portfolioData";
 import AnimatedHeading from "./AnimatedHeading";
+import SpidermanLeaning from "./SpidermanLeaning";
 
 export default function AboutSection({ activeTheme }) {
   const primary = activeTheme?.primary || "#38BDF8";
@@ -31,24 +32,27 @@ export default function AboutSection({ activeTheme }) {
           transition={{ duration: 0.6 }}
           className="lg:col-span-5 space-y-5"
         >
-          {/* Profile Photo Card */}
-          <div className="relative group rounded-2xl p-4 glass-panel border border-white/10 overflow-hidden">
-            <div className="aspect-[4/4] rounded-xl bg-[#080808] border border-white/10 relative overflow-hidden">
-              <img
-                src="/jatin-photo.jpg"
-                alt={PERSONAL_INFO.name}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent">
-                <p className="font-display font-bold text-lg text-white">
-                  {PERSONAL_INFO.name}
-                </p>
-                <p
-                  className="text-xs tracking-[0.2em] uppercase mt-0.5"
-                  style={{ color: primary }}
-                >
-                  {PERSONAL_INFO.role}
-                </p>
+          {/* Profile Photo Card + Leaning Spider-Man */}
+          <div className="relative">
+            <SpidermanLeaning />
+            <div className="relative group rounded-2xl p-4 glass-panel border border-white/10 overflow-hidden">
+              <div className="aspect-[4/4] rounded-xl bg-[#080808] border border-white/10 relative overflow-hidden">
+                <img
+                  src="/jatin-photo.jpg"
+                  alt={PERSONAL_INFO.name}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent">
+                  <p className="font-display font-bold text-lg text-white">
+                    {PERSONAL_INFO.name}
+                  </p>
+                  <p
+                    className="text-xs tracking-[0.2em] uppercase mt-0.5"
+                    style={{ color: primary }}
+                  >
+                    {PERSONAL_INFO.role}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

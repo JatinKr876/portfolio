@@ -9,6 +9,7 @@ import CinematicIntro from "./components/CinematicIntro";
 import PortalTransition from "./components/PortalTransition";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import SpidermanWebScroll from "./components/SpidermanWebScroll";
 import HomeEducationSection from "./components/HomeEducationSection";
 import HomeResumeSection from "./components/HomeResumeSection";
 import EventGallery from "./components/EventGallery";
@@ -66,6 +67,10 @@ function PortfolioShell() {
         return;
       }
 
+      const isAboutPortal = section.id === "about";
+      const navigateDelay = isAboutPortal ? 1550 : 280;
+      const closeDelay = isAboutPortal ? 2000 : 650;
+
       setActiveTransition({
         ...section,
         portalColor: activeTheme.primary,
@@ -76,11 +81,11 @@ function PortfolioShell() {
       setTimeout(() => {
         navigate(section.path);
         window.scrollTo({ top: 0, behavior: "instant" });
-      }, 280);
+      }, navigateDelay);
 
       setTimeout(() => {
         setActiveTransition(null);
-      }, 650);
+      }, closeDelay);
     },
     [location.pathname, navigate, activeTheme]
   );
@@ -115,6 +120,7 @@ function PortfolioShell() {
             path="/"
             element={
               <>
+                <SpidermanWebScroll activeTheme={activeTheme} />
                 <HeroSection
                   onNavigate={handleNavigate}
                   activeTheme={activeTheme}
