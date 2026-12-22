@@ -38,7 +38,7 @@ export default function AboutSection({ activeTheme }) {
             <div className="relative group rounded-2xl p-4 glass-panel border border-white/10 overflow-hidden">
               <div className="aspect-[4/4] rounded-xl bg-[#080808] border border-white/10 relative overflow-hidden">
                 <img
-                  src="/jatin-photo.jpg"
+                  src="/jatin-about.jpg"
                   alt={PERSONAL_INFO.name}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
