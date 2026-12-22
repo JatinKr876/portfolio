@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Globe, Code2, Share2, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Globe, Code2, Share2, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { SOCIAL_LINKS } from "../data/portfolioData";
 import AnimatedHeading from "./AnimatedHeading";
 
@@ -13,16 +13,53 @@ const SOCIAL_ICONS = {
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       return;
     }
-    setSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 5000);
+
+    setSubmitting(true);
+    setError(null);
+    setSubmitted(false);
+
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/jatiniitdelhi45@yahoo.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            message: formData.message.trim(),
+            _subject: `New Portfolio Query from ${formData.name.trim()}`,
+            _replyto: formData.email.trim(),
+            _template: "table",
+          }),
+        }
+      );
+
+      const data = await response.json();
+      if (!response.ok || (data.success !== true && data.success !== "true")) {
+        throw new Error(data.message || "Could not send message. Please try again.");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (err) {
+      setError(err.message || "Something went wrong. Please try again later.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -109,11 +146,32 @@ export default function ContactSection() {
           <button
             data-magnetic
             type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF8A24] to-[#D6A64F] text-[#080808] font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(255,138,36,0.35)] hover:shadow-[0_0_40px_rgba(255,138,36,0.6)] hover:scale-[1.02] transition-all duration-300"
+            disabled={submitting}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF8A24] to-[#D6A64F] text-[#080808] font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(255,138,36,0.35)] hover:shadow-[0_0_40px_rgba(255,138,36,0.6)] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
-            <Send size={15} />
-            START A CONVERSATION ↗
+            {submitting ? (
+              <>
+                <Loader2 size={15} className="animate-spin" />
+                SENDING...
+              </>
+            ) : (
+              <>
+                <Send size={15} />
+                START A CONVERSATION ↗
+              </>
+            )}
           </button>
+
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-center gap-2 text-sm text-red-400 pt-2"
+            >
+              <AlertCircle size={18} className="shrink-0" />
+              <span>{error}</span>
+            </motion.div>
+          )}
 
           {submitted && (
             <motion.div
