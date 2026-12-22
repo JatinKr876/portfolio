@@ -7,6 +7,7 @@ import CosmicBackground from "./components/CosmicBackground";
 import CustomCursor from "./components/CustomCursor";
 import CinematicIntro from "./components/CinematicIntro";
 import PortalTransition from "./components/PortalTransition";
+import ClickWebSplash from "./components/ClickWebSplash";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import SpidermanWebScroll from "./components/SpidermanWebScroll";
@@ -102,6 +103,8 @@ function PortfolioShell() {
         secondaryColor={activeTheme.secondary}
       />
       <CustomCursor currentEmoji={currentSectionObj.emoji} />
+      <ClickWebSplash activeTheme={activeTheme} />
+      <SpidermanWebScroll activeTheme={activeTheme} />
       <PortalTransition activeTransition={activeTransition} />
 
       <AnimatePresence>
@@ -125,7 +128,6 @@ function PortfolioShell() {
             path="/"
             element={
               <>
-                <SpidermanWebScroll activeTheme={activeTheme} />
                 <HeroSection
                   onNavigate={handleNavigate}
                   activeTheme={activeTheme}

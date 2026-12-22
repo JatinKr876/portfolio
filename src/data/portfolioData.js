@@ -476,7 +476,7 @@ export const EXPERIENCES = [
 export const SOCIAL_LINKS = [
   {
     name: "Email",
-    href: "mailto:jatinkumar876@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=jatinkumar876@gmail.com",
     handle: "jatinkumar876@gmail.com",
   },
   {

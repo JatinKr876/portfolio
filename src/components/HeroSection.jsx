@@ -222,7 +222,7 @@ export default function HeroSection({ onNavigate, activeTheme }) {
                       boxShadow: `0 0 8px ${primary}`,
                     }}
                   />
-                  <span>AI, ML &amp; Full-Stack Developer</span>
+                  <span>Tech &amp; AI/ML Enthusiast</span>
                 </p>
                 <p className="text-[11px] text-[#A1A1AA] mt-0.5 pl-4">
                   IMS Engineering College, Ghaziabad
@@ -237,8 +237,8 @@ export default function HeroSection({ onNavigate, activeTheme }) {
                     <a
                       key={item.name}
                       href={item.href}
-                      target={item.name === "Email" ? undefined : "_blank"}
-                      rel={item.name === "Email" ? undefined : "noreferrer"}
+                      target="_blank"
+                      rel="noreferrer"
                       aria-label={item.name}
                       title={item.name}
                       className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/30 flex items-center justify-center text-[#A1A1AA] hover:text-white transition-all duration-200 hover:-translate-y-0.5"

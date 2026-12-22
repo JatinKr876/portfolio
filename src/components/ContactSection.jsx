@@ -205,8 +205,8 @@ export default function ContactSection() {
                   <a
                     key={item.name}
                     href={item.href}
-                    target={item.name === "Email" ? undefined : "_blank"}
-                    rel={item.name === "Email" ? undefined : "noreferrer"}
+                    target="_blank"
+                    rel="noreferrer"
                     className="flex items-center justify-between p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#FF8A24]/50 hover:bg-white/[0.06] transition-all group"
                   >
                     <div className="flex items-center gap-3">
