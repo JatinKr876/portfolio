@@ -28,27 +28,24 @@ export default function ContactSection() {
     setSubmitted(false);
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/jatiniitdelhi45@yahoo.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            message: formData.message.trim(),
-            _subject: `New Portfolio Query from ${formData.name.trim()}`,
-            _replyto: formData.email.trim(),
-            _template: "table",
-          }),
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "c278173b-0f34-4ad8-b35c-8ed639593a95",
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          subject: `New Portfolio Query from ${formData.name.trim()}`,
+          from_name: "Jatin's Portfolio",
+        }),
+      });
 
       const data = await response.json();
-      if (!response.ok || (data.success !== true && data.success !== "true")) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || "Could not send message. Please try again.");
       }
 
