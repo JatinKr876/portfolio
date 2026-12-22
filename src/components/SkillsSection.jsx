@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Code2, Globe, BrainCircuit, Wrench } from "lucide-react";
 import { SKILL_CATEGORIES } from "../data/portfolioData";
 import AnimatedHeading from "./AnimatedHeading";
+import SkillLogo from "./SkillLogo";
 
 const ICONS = {
   PROGRAMMING: Code2,
@@ -62,14 +63,16 @@ export default function SkillsSection() {
                 </h3>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-3.5">
                 {cat.skills.map((skill) => (
-                  <span
+                  <div
                     key={skill}
-                    className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] border border-white/10 text-white/90 hover:border-white/30 hover:bg-white/[0.08] transition-all duration-200"
+                    title={skill}
+                    aria-label={skill}
+                    className="group/logo relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-white/30 hover:bg-white/[0.08] flex items-center justify-center transition-all duration-200 hover:-translate-y-1"
                   >
-                    {skill}
-                  </span>
+                    <SkillLogo name={skill} size={34} />
+                  </div>
                 ))}
               </div>
             </motion.div>

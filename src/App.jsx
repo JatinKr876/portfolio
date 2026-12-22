@@ -27,7 +27,11 @@ function PortfolioShell() {
   });
   const [activeTheme, setActiveTheme] = useState(() => {
     const savedId = localStorage.getItem("jatin_universe_theme");
-    return THEMES.find((t) => t.id === savedId) || THEMES[0];
+    return (
+      THEMES.find((t) => t.id === savedId) ||
+      THEMES.find((t) => t.id === "crimson") ||
+      THEMES[0]
+    );
   });
   const [isLightMode, setIsLightMode] = useState(() => {
     return localStorage.getItem("jatin_universe_light_mode") === "true";
@@ -67,9 +71,10 @@ function PortfolioShell() {
         return;
       }
 
-      const isAboutPortal = section.id === "about";
-      const navigateDelay = isAboutPortal ? 1550 : 280;
-      const closeDelay = isAboutPortal ? 2000 : 650;
+      const isLongPortal =
+        section.id === "about" || section.id === "certificates";
+      const navigateDelay = isLongPortal ? 1550 : 280;
+      const closeDelay = isLongPortal ? 2000 : 650;
 
       setActiveTransition({
         ...section,
@@ -91,7 +96,7 @@ function PortfolioShell() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-white selection:bg-[#FF8A24]/30 flex flex-col">
+    <div className="relative min-h-screen bg-[#080808] text-white selection:bg-[#EF4444]/30 flex flex-col">
       <CosmicBackground
         primaryColor={activeTheme.primary}
         secondaryColor={activeTheme.secondary}
