@@ -161,9 +161,9 @@ export const PUBLIC_CERTIFICATES = [
   },
   {
     id: "cert-5",
-    title: "Participation & Achievement Certificate II",
+    title: "Event Coordinator",
     issuer: "Jatin Kumar",
-    src: "/certificates/Jatin%20Kumar%20(3).pdf",
+    src: "/certificates/Event%20Coordinator.pdf",
   },
   {
     id: "cert-6",
