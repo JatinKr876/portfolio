@@ -132,6 +132,90 @@ export const PUBLIC_EVENT_PHOTOS = [
     title: "CU Hackathon",
     src: "/events/cu-hackathon/IMG-20261008-WA0002.jpg",
   },
+  {
+    id: "cu-2",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 1",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.36%20AM.jpeg",
+  },
+  {
+    id: "cu-3",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 2",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.36%20AM%20(1).jpeg",
+  },
+  {
+    id: "cu-4",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 3",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.37%20AM.jpeg",
+  },
+  {
+    id: "cu-5",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 4",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.37%20AM%20(1).jpeg",
+  },
+  {
+    id: "cu-6",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 5",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.38%20AM.jpeg",
+  },
+  {
+    id: "cu-7",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 6",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.38%20AM%20(1).jpeg",
+  },
+  {
+    id: "cu-8",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 7",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.40%20AM.jpeg",
+  },
+  {
+    id: "cu-9",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 8",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.41%20AM.jpeg",
+  },
+  {
+    id: "cu-10",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 9",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.41%20AM%20(1).jpeg",
+  },
+  {
+    id: "cu-11",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 10",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.41%20AM%20(2).jpeg",
+  },
+  {
+    id: "cu-12",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 11",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.42%20AM.jpeg",
+  },
+  {
+    id: "cu-13",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 12",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.42%20AM%20(1).jpeg",
+  },
+  {
+    id: "cu-14",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 13",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.43%20AM.jpeg",
+  },
+  {
+    id: "cu-15",
+    folder: "CU Hackathon",
+    title: "CU Hackathon Moment 14",
+    src: "/events/cu-hackathon/WhatsApp%20Image%202026-12-22%20at%209.58.43%20AM%20(1).jpeg",
+  },
 ];
 
 export const PUBLIC_CERTIFICATES = [
