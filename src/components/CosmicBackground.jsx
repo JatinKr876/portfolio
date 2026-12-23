@@ -163,15 +163,6 @@ export default function CosmicBackground({
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden contain-strict">
-      {/* Subtle static grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
       {/* Ambient theme nebula using soft radial gradient (no expensive CSS blur filter) */}
       <div
         className="absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full opacity-25 transition-colors duration-700"
