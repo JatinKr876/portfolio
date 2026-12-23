@@ -183,8 +183,6 @@ export default function CosmicBackground({
       <div ref={lightRef} className="absolute inset-0" />
       {/* Slow-speed 3D space travel starfield */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-      {/* Lightweight film grain */}
-      <div className="absolute inset-0 film-grain" />
     </div>
   );
 }

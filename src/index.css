@@ -68,12 +68,6 @@ body.light-mode .bg-white\/\[0\.02\] {
   background-color: rgba(15, 23, 42, 0.04) !important;
 }
 
-/* Lightweight subtle grain overlay (GPU-friendly, no SVG feTurbulence) */
-.film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
-  background-size: 4px 4px;
-}
-
 /* Glassmorphism surface */
 .glass-panel {
   background: rgba(17, 17, 17, 0.78);
