@@ -61,9 +61,9 @@ export default function HeroSection({ onNavigate, activeTheme }) {
               {"HEY, I'M".split("").map((char, i) => (
                 <motion.span
                   key={`hey-${i}`}
-                  initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.4, delay: i * 0.035 }}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: i * 0.03 }}
                   className="inline-block"
                 >
                   {char === " " ? "\u00A0" : char}
@@ -74,18 +74,17 @@ export default function HeroSection({ onNavigate, activeTheme }) {
               {"JATIN KUMAR.".split("").map((char, i) => (
                 <motion.span
                   key={`name-${i}`}
-                  initial={{ opacity: 0, y: 34, scale: 0.85, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 28, scale: 0.88 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{
-                    duration: 0.45,
-                    delay: 0.28 + i * 0.045,
+                    duration: 0.4,
+                    delay: 0.24 + i * 0.035,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -6, scale: 1.12 }}
                   className="inline-block text-transparent bg-clip-text cursor-default"
                   style={{
                     backgroundImage: `linear-gradient(135deg, ${primary}, ${secondary}, ${primary})`,
-                    filter: `drop-shadow(0 0 18px ${primary}44)`,
                   }}
                 >
                   {char === " " ? "\u00A0" : char}

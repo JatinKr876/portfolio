@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Menu, X, Palette, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SECTIONS, THEMES } from "../data/portfolioData";
@@ -13,17 +13,33 @@ export default function Navbar({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
+    let rafId = null;
+    const updateScroll = () => {
+      rafId = null;
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (progressBarRef.current) {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
     };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const handleNavClick = (section) => {
@@ -33,12 +49,13 @@ export default function Navbar({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      {/* Scroll progress indicator */}
-      <div className="h-[2px] w-full bg-transparent">
+      {/* Scroll progress indicator (GPU scaleX, 0 React re-renders) */}
+      <div className="h-[2px] w-full bg-transparent overflow-hidden">
         <div
-          className="h-full transition-all duration-150"
+          ref={progressBarRef}
+          className="h-full w-full origin-left will-change-transform"
           style={{
-            width: `${scrollProgress}%`,
+            transform: "scaleX(0)",
             background: `linear-gradient(90deg, ${activeTheme.primary}, ${activeTheme.secondary})`,
           }}
         />

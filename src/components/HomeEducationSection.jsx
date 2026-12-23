@@ -24,10 +24,10 @@ export default function HomeEducationSection({ activeTheme }) {
           return (
             <motion.div
               key={edu.level}
-              initial={{ opacity: 0, y: 28, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: idx * 0.1 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
               whileHover={{ y: -5 }}
               className="group relative rounded-2xl p-6 glass-panel border border-white/10 hover:border-white/25 transition-all duration-300 flex flex-col justify-between overflow-hidden"
             >

@@ -30,10 +30,10 @@ export default function HomeResumeSection({ activeTheme }) {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 28, filter: "blur(4px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: false, amount: 0.25 }}
-        transition={{ duration: 0.6 }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
         className="rounded-2xl p-6 sm:p-10 glass-panel border border-white/10 relative overflow-hidden"
       >
         <div

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
@@ -14,13 +14,14 @@ import SpidermanWebScroll from "./components/SpidermanWebScroll";
 import HomeEducationSection from "./components/HomeEducationSection";
 import HomeResumeSection from "./components/HomeResumeSection";
 import EventGallery from "./components/EventGallery";
-import AboutSection from "./components/AboutSection";
-import SkillsSection from "./components/SkillsSection";
-import ProjectsSection from "./components/ProjectsSection";
-import ExperienceSection from "./components/ExperienceSection";
-import CertificatesSection from "./components/CertificatesSection";
-import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
+
+const AboutSection = lazy(() => import("./components/AboutSection"));
+const SkillsSection = lazy(() => import("./components/SkillsSection"));
+const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
+const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
+const CertificatesSection = lazy(() => import("./components/CertificatesSection"));
+const ContactSection = lazy(() => import("./components/ContactSection"));
 
 function PortfolioShell() {
   const [showIntro, setShowIntro] = useState(() => {
@@ -39,12 +40,21 @@ function PortfolioShell() {
   });
   const [activeTransition, setActiveTransition] = useState(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const navTimersRef = useRef({ nav: null, close: null });
 
   const location = useLocation();
   const navigate = useNavigate();
 
   const currentSectionObj =
     SECTIONS.find((s) => s.path === location.pathname) || SECTIONS[0];
+
+  useEffect(() => {
+    const timers = navTimersRef.current;
+    return () => {
+      if (timers.nav) clearTimeout(timers.nav);
+      if (timers.close) clearTimeout(timers.close);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("light-mode", isLightMode);
@@ -77,6 +87,9 @@ function PortfolioShell() {
       const navigateDelay = isLongPortal ? 1550 : 280;
       const closeDelay = isLongPortal ? 2000 : 650;
 
+      if (navTimersRef.current.nav) clearTimeout(navTimersRef.current.nav);
+      if (navTimersRef.current.close) clearTimeout(navTimersRef.current.close);
+
       setActiveTransition({
         ...section,
         portalColor: activeTheme.primary,
@@ -84,12 +97,12 @@ function PortfolioShell() {
         timestamp: Date.now(),
       });
 
-      setTimeout(() => {
+      navTimersRef.current.nav = setTimeout(() => {
         navigate(section.path);
         window.scrollTo({ top: 0, behavior: "instant" });
       }, navigateDelay);
 
-      setTimeout(() => {
+      navTimersRef.current.close = setTimeout(() => {
         setActiveTransition(null);
       }, closeDelay);
     },
@@ -123,7 +136,8 @@ function PortfolioShell() {
       />
 
       <main className="relative z-10 flex-1">
-        <Routes>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Routes>
           <Route
             path="/"
             element={
@@ -159,7 +173,8 @@ function PortfolioShell() {
               </>
             }
           />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer

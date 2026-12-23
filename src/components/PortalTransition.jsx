@@ -11,13 +11,10 @@ function MysticMandala({ primaryColor, secondaryColor }) {
       {/* Outer Rotating Rune Ring */}
       <motion.svg
         viewBox="0 0 400 400"
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 w-full h-full will-change-transform"
         initial={{ rotate: 0, scale: 0.4, opacity: 0 }}
         animate={{ rotate: 180, scale: 1.05, opacity: 1 }}
         transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          filter: `drop-shadow(0 0 14px ${primaryColor}) drop-shadow(0 0 28px ${secondaryColor}88)`,
-        }}
       >
         <circle
           cx="200"
@@ -53,13 +50,10 @@ function MysticMandala({ primaryColor, secondaryColor }) {
       {/* Counter-Rotating Octagram (Doctor Strange Sacred Geometry) */}
       <motion.svg
         viewBox="0 0 400 400"
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 w-full h-full will-change-transform"
         initial={{ rotate: 45, scale: 0.3, opacity: 0 }}
         animate={{ rotate: -135, scale: 1, opacity: 0.95 }}
         transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          filter: `drop-shadow(0 0 12px ${primaryColor})`,
-        }}
       >
         {/* Two nested rotated squares forming an 8-point mystic star */}
         <rect
@@ -142,7 +136,7 @@ export default function PortalTransition({ activeTransition }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: isLongTransition ? 0.35 : 0.25 }}
-          className="fixed inset-0 z-[90] pointer-events-none flex items-center justify-center bg-[#060608]/90 backdrop-blur-md"
+          className="fixed inset-0 z-[90] pointer-events-none flex items-center justify-center bg-[#060608]/95"
         >
           {isCertWatcher ? (
             <FourArmsWatcher dimensionName={activeTransition.dimensionName} />
@@ -194,10 +188,10 @@ export default function PortalTransition({ activeTransition }) {
                         {word.split("").map((char, cIdx) => (
                           <motion.span
                             key={`${wIdx}-${cIdx}`}
-                            initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
                             transition={{
-                              duration: 0.35,
+                              duration: 0.3,
                               delay: 0.12 + (wIdx * 6 + cIdx) * 0.035,
                             }}
                             className="text-lg sm:text-2xl md:text-3xl font-display font-bold tracking-[0.22em] text-transparent bg-clip-text"

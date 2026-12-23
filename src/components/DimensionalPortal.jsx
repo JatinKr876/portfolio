@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 /**
  * Reusable Doctor Strange-inspired animated dimensional portal.
- * Renders rotating geometric rings, tangential flying sparks, and dynamic glow on Canvas.
+ * Optimized: batched canvas paths, cached bounding rect, IntersectionObserver + visibility pause.
  */
 export default function DimensionalPortal({
   size = 380,
@@ -19,17 +19,20 @@ export default function DimensionalPortal({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     canvas.width = size * dpr;
     canvas.height = size * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const cx = size / 2;
     const cy = size / 2;
     const baseRadius = size * 0.34;
 
-    const sparks = Array.from({ length: Math.floor(55 * intensity) }, () => ({
+    const sparks = Array.from({ length: Math.floor(42 * intensity) }, () => ({
       angle: Math.random() * Math.PI * 2,
       radiusOffset: (Math.random() - 0.5) * 18,
       speed: (0.015 + Math.random() * 0.03) * (Math.random() > 0.5 ? 1 : -1),
@@ -38,20 +41,29 @@ export default function DimensionalPortal({
       life: Math.random(),
     }));
 
-    let animId;
+    let animId = null;
     let time = 0;
+    let isVisible = true;
+    let isHidden = document.hidden;
+
+    // Cache rect to avoid layout reflow on every mousemove
+    let cachedRect = canvas.getBoundingClientRect();
+    const updateRect = () => {
+      cachedRect = canvas.getBoundingClientRect();
+    };
 
     const handleMouseMove = (e) => {
-      if (!interactive) return;
-      const rect = canvas.getBoundingClientRect();
+      if (!interactive || !cachedRect.width) return;
       mouseRef.current = {
-        x: ((e.clientX - rect.left) / rect.width - 0.5) * 18,
-        y: ((e.clientY - rect.top) / rect.height - 0.5) * 18,
+        x: ((e.clientX - cachedRect.left) / cachedRect.width - 0.5) * 18,
+        y: ((e.clientY - cachedRect.top) / cachedRect.height - 0.5) * 18,
       };
     };
 
     if (interactive) {
       window.addEventListener("mousemove", handleMouseMove, { passive: true });
+      window.addEventListener("resize", updateRect, { passive: true });
+      window.addEventListener("scroll", updateRect, { passive: true });
     }
 
     const drawMandalaRing = (radius, segments, rotation, color, alpha, lineWidth) => {
@@ -64,23 +76,25 @@ export default function DimensionalPortal({
 
       ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.stroke();
 
-      // Geometric runes / ticks
+      // Batch all geometric rune ticks into one path
+      const r1 = radius - 6;
+      const r2 = radius + 6;
       for (let i = 0; i < segments; i++) {
         const a = (i / segments) * Math.PI * 2;
-        const r1 = radius - 6;
-        const r2 = radius + 6;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
-        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
-        ctx.stroke();
+        const cos = Math.cos(a);
+        const sin = Math.sin(a);
+        ctx.moveTo(cos * r1, sin * r1);
+        ctx.lineTo(cos * r2, sin * r2);
       }
+      ctx.stroke();
       ctx.restore();
     };
 
-    const render = () => {
-      time += 0.016;
+    const drawFrame = () => {
+      if (!prefersReducedMotion) {
+        time += 0.016;
+      }
       ctx.clearRect(0, 0, size, size);
 
       const offsetX = cx + mouseRef.current.x * 0.35;
@@ -113,39 +127,73 @@ export default function DimensionalPortal({
       // Tangential flying sparks
       ctx.save();
       ctx.translate(offsetX, offsetY);
-      sparks.forEach((s) => {
-        s.angle += s.speed;
-        s.life += 0.012;
-        if (s.life > 1) s.life = 0;
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < sparks.length; i++) {
+        const s = sparks[i];
+        if (!prefersReducedMotion) {
+          s.angle += s.speed;
+          s.life += 0.012;
+          if (s.life > 1) s.life = 0;
+        }
 
         const r = baseRadius + s.radiusOffset + Math.sin(time * 3 + s.angle) * 3;
         const x1 = Math.cos(s.angle) * r;
         const y1 = Math.sin(s.angle) * r;
 
-        // Tangent direction
         const tangentAngle = s.angle + (s.speed > 0 ? Math.PI / 2 : -Math.PI / 2);
         const x2 = x1 + Math.cos(tangentAngle) * s.length;
         const y2 = y1 + Math.sin(tangentAngle) * s.length;
 
         ctx.strokeStyle = s.life > 0.5 ? primaryColor : secondaryColor;
         ctx.globalAlpha = s.alpha * (1 - Math.abs(s.life - 0.5) * 1.5);
-        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.stroke();
-      });
+      }
       ctx.restore();
-
-      animId = requestAnimationFrame(render);
     };
+
+    const render = () => {
+      if (isHidden || !isVisible) {
+        animId = null;
+        return;
+      }
+      drawFrame();
+      if (!prefersReducedMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !isHidden && !animId && !prefersReducedMotion) {
+          animId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const onVisibilityChange = () => {
+      isHidden = document.hidden;
+      if (!isHidden && isVisible && !animId && !prefersReducedMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     render();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       if (interactive) {
         window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("resize", updateRect);
+        window.removeEventListener("scroll", updateRect);
       }
     };
   }, [size, primaryColor, secondaryColor, intensity, interactive]);
