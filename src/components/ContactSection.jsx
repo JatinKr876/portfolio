@@ -118,7 +118,7 @@ export default function ContactSection({ activeTheme }) {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                placeholder="John Doe"
+                placeholder="Jatin Kumar"
                 className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[var(--theme-primary)] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
               />
             </div>
@@ -134,7 +134,7 @@ export default function ContactSection({ activeTheme }) {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                placeholder="john@example.com"
+                placeholder="jatinkr876@gmail.com"
                 className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[var(--theme-primary)] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
               />
             </div>
