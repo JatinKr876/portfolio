@@ -61,6 +61,11 @@ function PortfolioShell() {
     localStorage.setItem("jatin_universe_light_mode", String(isLightMode));
   }, [isLightMode]);
 
+  useEffect(() => {
+    document.documentElement.style.setProperty("--theme-primary", activeTheme.primary);
+    document.documentElement.style.setProperty("--theme-secondary", activeTheme.secondary);
+  }, [activeTheme]);
+
   const handleSelectTheme = (theme) => {
     setActiveTheme(theme);
     localStorage.setItem("jatin_universe_theme", theme.id);
@@ -114,6 +119,7 @@ function PortfolioShell() {
       <CosmicBackground
         primaryColor={activeTheme.primary}
         secondaryColor={activeTheme.secondary}
+        isLightMode={isLightMode}
       />
       <CustomCursor currentEmoji={currentSectionObj.emoji} />
       <ClickWebSplash activeTheme={activeTheme} />
@@ -159,8 +165,14 @@ function PortfolioShell() {
           <Route path="/skills" element={<SkillsSection />} />
           <Route path="/projects" element={<ProjectsSection />} />
           <Route path="/experience" element={<ExperienceSection />} />
-          <Route path="/certificates" element={<CertificatesSection />} />
-          <Route path="/contact" element={<ContactSection />} />
+          <Route
+            path="/certificates"
+            element={<CertificatesSection activeTheme={activeTheme} />}
+          />
+          <Route
+            path="/contact"
+            element={<ContactSection activeTheme={activeTheme} />}
+          />
           <Route
             path="*"
             element={
@@ -178,6 +190,7 @@ function PortfolioShell() {
       </main>
 
       <Footer
+        activeTheme={activeTheme}
         onBackToTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       />
 

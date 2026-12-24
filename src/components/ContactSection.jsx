@@ -11,7 +11,10 @@ const SOCIAL_ICONS = {
   Instagram: Share2,
 };
 
-export default function ContactSection() {
+export default function ContactSection({ activeTheme }) {
+  const primary = activeTheme?.primary || "#FF8A24";
+  const secondary = activeTheme?.secondary || "#D6A64F";
+
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -68,28 +71,41 @@ export default function ContactSection() {
         <AnimatedHeading
           eyebrow="06 // SIGNAL NEXUS"
           title="HAVE AN IDEA? LET'S BUILD SOMETHING."
-          accentColor="#FF8A24"
-          secondaryColor="#D6A64F"
+          accentColor={primary}
+          secondaryColor={secondary}
           as="h1"
           className="max-w-3xl"
         />
-        <p className="text-sm sm:text-base text-[#A1A1AA] max-w-2xl mt-4 leading-relaxed">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-sm sm:text-base text-[#A1A1AA] max-w-2xl mt-4 leading-relaxed"
+        >
           Whether it&apos;s an interesting project, collaboration, internship
           opportunity, or just a conversation about technology, I&apos;d love to
           connect.
-        </p>
+        </motion.p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Contact Form */}
         <motion.form
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-7 rounded-2xl p-6 sm:p-8 glass-panel border border-white/10 space-y-5"
+          initial={{ opacity: 0, x: -28, y: 20 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 relative overflow-hidden rounded-2xl p-6 sm:p-8 glass-panel border border-white/10 space-y-5"
         >
+          <div
+            className="absolute top-0 left-0 right-0 h-[2px] opacity-80"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${primary}, ${secondary}, transparent)`,
+            }}
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-xs tracking-[0.18em] uppercase text-[#A1A1AA] mb-2">
@@ -103,7 +119,7 @@ export default function ContactSection() {
                   setFormData({ ...formData, name: e.target.value })
                 }
                 placeholder="John Doe"
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[#FF8A24] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[var(--theme-primary)] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
               />
             </div>
 
@@ -119,7 +135,7 @@ export default function ContactSection() {
                   setFormData({ ...formData, email: e.target.value })
                 }
                 placeholder="john@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[#FF8A24] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[var(--theme-primary)] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
               />
             </div>
           </div>
@@ -136,7 +152,7 @@ export default function ContactSection() {
                 setFormData({ ...formData, message: e.target.value })
               }
               placeholder="Tell me about your idea, project, or opportunity..."
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[#FF8A24] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 focus:border-[var(--theme-primary)] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors resize-none"
             />
           </div>
 
@@ -144,7 +160,11 @@ export default function ContactSection() {
             data-magnetic
             type="submit"
             disabled={submitting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FF8A24] to-[#D6A64F] text-[#080808] font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(255,138,36,0.35)] hover:shadow-[0_0_40px_rgba(255,138,36,0.6)] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-[#080808] font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+            style={{
+              background: `linear-gradient(90deg, ${primary}, ${secondary})`,
+              boxShadow: `0 0 25px ${primary}55`,
+            }}
           >
             {submitting ? (
               <>
@@ -187,32 +207,47 @@ export default function ContactSection() {
 
         {/* Social Links Panel */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="lg:col-span-5 rounded-2xl p-6 sm:p-8 glass-panel border border-white/10 flex flex-col justify-between"
+          initial={{ opacity: 0, x: 28, y: 20 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 relative overflow-hidden rounded-2xl p-6 sm:p-8 glass-panel border border-white/10 flex flex-col justify-between"
         >
+          <div
+            className="absolute top-0 left-0 right-0 h-[2px] opacity-80"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${secondary}, ${primary}, transparent)`,
+            }}
+          />
+
           <div>
-            <h3 className="text-xs font-bold tracking-[0.25em] uppercase text-[#D6A64F] mb-6">
+            <h3
+              className="text-xs font-bold tracking-[0.25em] uppercase mb-6"
+              style={{ color: primary }}
+            >
               CONNECT ACROSS DIMENSIONS
             </h3>
             <div className="space-y-3">
-              {SOCIAL_LINKS.map((item) => {
+              {SOCIAL_LINKS.map((item, idx) => {
                 const Icon = SOCIAL_ICONS[item.name] || Mail;
                 const hasHref = Boolean(item.href && item.href !== "");
                 return hasHref ? (
-                  <a
+                  <motion.a
                     key={item.name}
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#FF8A24]/50 hover:bg-white/[0.06] transition-all group"
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: 0.1 + idx * 0.06 }}
+                    whileHover={{ x: 4 }}
+                    className="flex items-center justify-between p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-[var(--theme-primary)] hover:bg-white/[0.06] transition-all group"
                   >
                     <div className="flex items-center gap-3">
                       <Icon
                         size={18}
-                        className="text-[#A1A1AA] group-hover:text-[#FF8A24] transition-colors"
+                        className="text-[#A1A1AA] group-hover:text-[var(--theme-primary)] transition-colors"
                       />
                       <span className="text-sm font-medium text-white">
                         {item.name}
@@ -221,7 +256,7 @@ export default function ContactSection() {
                     <span className="text-xs text-[#A1A1AA] group-hover:text-white">
                       ↗
                     </span>
-                  </a>
+                  </motion.a>
                 ) : (
                   <div
                     key={item.name}

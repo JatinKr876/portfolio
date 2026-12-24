@@ -7,6 +7,7 @@ import React, { useEffect, useRef } from "react";
 export default function CosmicBackground({
   primaryColor = "#FF8A24",
   secondaryColor = "#D6A64F",
+  isLightMode = false,
 }) {
   const canvasRef = useRef(null);
   const lightRef = useRef(null);
@@ -40,6 +41,7 @@ export default function CosmicBackground({
     const starCount = isMobile ? 65 : 130;
     const maxDepth = 1000;
 
+    const neutralStarColor = isLightMode ? "#475569" : "#FFFFFF";
     const stars = Array.from({ length: starCount }, () => ({
       x: (Math.random() - 0.5) * width * 1.8,
       y: (Math.random() - 0.5) * height * 1.8,
@@ -49,7 +51,7 @@ export default function CosmicBackground({
           ? primaryColor
           : Math.random() > 0.5
           ? secondaryColor
-          : "#FFFFFF",
+          : neutralStarColor,
     }));
 
     let resizeTimer = null;
@@ -159,7 +161,7 @@ export default function CosmicBackground({
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [primaryColor, secondaryColor]);
+  }, [primaryColor, secondaryColor, isLightMode]);
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden contain-strict">

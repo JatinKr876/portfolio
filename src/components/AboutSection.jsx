@@ -43,7 +43,7 @@ export default function AboutSection({ activeTheme }) {
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-transparent">
-                  <p className="font-display font-bold text-lg text-white">
+                  <p className="font-display font-bold text-lg text-white keep-white">
                     {PERSONAL_INFO.name}
                   </p>
                   <p
