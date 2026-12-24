@@ -35,9 +35,7 @@ function PortfolioShell() {
       THEMES[0]
     );
   });
-  const [isLightMode, setIsLightMode] = useState(() => {
-    return localStorage.getItem("jatin_universe_light_mode") === "true";
-  });
+  const [isLightMode, setIsLightMode] = useState(false);
   const [activeTransition, setActiveTransition] = useState(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const navTimersRef = useRef({ nav: null, close: null });
@@ -58,7 +56,7 @@ function PortfolioShell() {
 
   useEffect(() => {
     document.body.classList.toggle("light-mode", isLightMode);
-    localStorage.setItem("jatin_universe_light_mode", String(isLightMode));
+    localStorage.removeItem("jatin_universe_light_mode");
   }, [isLightMode]);
 
   useEffect(() => {

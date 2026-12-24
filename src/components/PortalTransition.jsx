@@ -211,7 +211,7 @@ export default function PortalTransition({ activeTransition }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.55, duration: 0.4 }}
-                    className="text-[11px] tracking-[0.35em] uppercase text-white/75 mb-4"
+                    className="text-[11px] tracking-[0.35em] uppercase text-white/75 keep-white mb-4"
                   >
                     {activeTransition.dimensionName}
                   </motion.p>
@@ -244,7 +244,7 @@ export default function PortalTransition({ activeTransition }) {
                   >
                     ENTERING DIMENSION
                   </p>
-                  <p className="text-xl sm:text-2xl font-bold tracking-wider text-white">
+                  <p className="text-xl sm:text-2xl font-bold tracking-wider text-white keep-white">
                     {activeTransition.dimensionName}
                   </p>
                 </motion.div>
